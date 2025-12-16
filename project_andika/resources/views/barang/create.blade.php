@@ -1,0 +1,56 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header">
+                    <center>Add databarang</center>
+                </div>
+                <form action="{{route('barang.store')}}" method="POST" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="mb-1">
+                        <label>nama barang</label>
+                        <input type="text" class="form-control" name="nama_barang" placeholder="nama barang">
+                        @error('nama_barang')
+                        <small style="color: red;">{{ $message }}</small>
+                         @enderror
+                    </div>
+
+                    <div class="mb-1">
+                        <label>harga</label>
+                        <input type="text" class="form-control" name="harga" placeholder="harga barang">
+                        @error('harga')
+                        <small style="color: red;">{{ $message }}</small>
+                         @enderror
+                    </div>
+
+                        <div class="mb-1">
+                        <label>stok</label>
+                        <input type="text" class="form-control" name="stok" placeholder="stok">
+                        @error('stok')
+                        <small style="color: red;">{{ $message }}</small>
+                         @enderror
+                        </div>
+
+                    <div class="mb-1">
+                        <label>id suplier</label>
+                        <select name="id_suplier" class="form-control">
+                            <option value="">-- Pilih --</option>
+                        @foreach($datasuplier as $data)
+                            <option value="{{ $data->id }}">{{$data->nama_suplier}}</option>
+                        @endforeach
+                    </select>
+                        </div>
+                    
+
+                    <button type="submit" class="btn btn-primary">add</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+@endsection
